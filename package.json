@@ -1,21 +1,8 @@
 {
-  "name": "zenith-fork-studio",
+  "name": "zenith-woodworks",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check"
-  },
-  "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "latest"
-  },
-  "devDependencies": {
-    "@tailwindcss/typography": "latest",
-    "@tailwindcss/vite": "latest",
-    "tailwindcss": "latest"
+    "dev": "node dev-server.mjs"
   }
 }

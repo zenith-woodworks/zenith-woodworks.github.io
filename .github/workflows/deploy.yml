@@ -1,4 +1,4 @@
-name: Deploy Astro site to GitHub Pages
+name: Deploy Zenith Woodworks to GitHub Pages
 
 on:
   push:
@@ -21,17 +21,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build Astro site
-        run: npm run build
+      - name: Prepare static site
+        run: |
+          mkdir -p site
+          cp index.html site/index.html
+          cp robots.txt sitemap.xml site/
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
@@ -39,7 +33,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./site
 
   deploy:
     environment:
